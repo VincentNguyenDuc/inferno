@@ -1,4 +1,4 @@
-FROM debian:trixie-slim AS base
+FROM gcc:16-trixie AS base
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8

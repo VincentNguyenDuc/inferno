@@ -5,7 +5,7 @@ float Neuron::forward(const std::vector<float>& inputs) const {
     return activate(bias + inferno::ops::dot(weights, inputs));
 }
 
-std::vector<float> Layer::forward(const std::vector<float>& inputs) {
+std::vector<float> Layer::forward(const std::vector<float>& inputs) const {
     std::vector<float> ans;
 
     for (const auto& neuron : neurons) {

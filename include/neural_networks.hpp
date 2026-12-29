@@ -12,13 +12,13 @@ public:
     std::function<float(float)> activate;
     Neuron(
         size_t size,
-        std::vector<float> weights,
         float bias,
+        std::vector<float> weights,
         std::function<float(float)> activate = inferno::ops::relu
     )
         : size(size)
-        , weights(weights)
         , bias(bias)
+        , weights(weights)
         , activate(activate) {}
     float forward(const std::vector<float>& inputs) const;
 };
@@ -30,7 +30,7 @@ public:
     Layer(size_t size, std::vector<Neuron> neurons)
         : size(size)
         , neurons(neurons) {}
-    std::vector<float> forward(const std::vector<float>& inputs);
+    std::vector<float> forward(const std::vector<float>& inputs) const;
 };
 
 class NeuralNetwork {};
