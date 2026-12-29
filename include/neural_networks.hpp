@@ -7,8 +7,8 @@
 class Neuron {
 public:
     size_t size;
-    std::vector<float> weights;
     float bias;
+    std::vector<float> weights;
     std::function<float(float)> activate;
     Neuron(
         size_t size,
@@ -20,9 +20,17 @@ public:
         , weights(weights)
         , bias(bias)
         , activate(activate) {}
-    float forward(std::vector<float>& input);
+    float forward(const std::vector<float>& inputs) const;
 };
 
-class Layer {};
+class Layer {
+public:
+    size_t size;
+    std::vector<Neuron> neurons;
+    Layer(size_t size, std::vector<Neuron> neurons)
+        : size(size)
+        , neurons(neurons) {}
+    std::vector<float> forward(const std::vector<float>& inputs);
+};
 
 class NeuralNetwork {};

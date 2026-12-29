@@ -1,6 +1,16 @@
 #include "neural_networks.hpp"
 #include "ops.hpp"
 
-float Neuron::forward(std::vector<float>& inputs) {
+float Neuron::forward(const std::vector<float>& inputs) const {
     return activate(bias + inferno::ops::dot(weights, inputs));
+}
+
+std::vector<float> Layer::forward(const std::vector<float>& inputs) {
+    std::vector<float> ans;
+
+    for (const auto& neuron : neurons) {
+        ans.push_back(neuron.forward(inputs));
+    }
+
+    return ans;
 }
