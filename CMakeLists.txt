@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(inferno src/nn.cpp src/ops.cpp src/trainer.cpp src/losses.cpp)
+add_library(inferno src/nn.cpp src/ops.cpp src/trainer.cpp src/losses.cpp src/activations.cpp)
 target_include_directories(inferno PUBLIC include)
 
 add_executable(main src/main.cpp)

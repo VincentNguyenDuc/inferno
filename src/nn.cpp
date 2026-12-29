@@ -14,10 +14,10 @@ namespace inferno {
         return bias + inferno::ops::dot(weights, inputs);
     }
 
-    Layer::Layer(size_t input_size, size_t output_size, ActFn activate)
+    Layer::Layer(size_t input_size, size_t output_size, Activation activation)
         : input_size(input_size)
         , output_size(output_size)
-        , activate(activate) {
+        , activation(activation) {
         for (size_t i = 0; i < output_size; ++i)
             neurons.emplace_back(input_size);
     }
@@ -26,7 +26,7 @@ namespace inferno {
         std::vector<float> ans;
 
         for (const auto& neuron : neurons) {
-            ans.push_back(activate(neuron.forward(inputs)));
+            ans.push_back(activation.value(neuron.forward(inputs)));
         }
 
         return ans;

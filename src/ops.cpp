@@ -1,6 +1,5 @@
 
 #include "ops.hpp"
-#include <algorithm>
 
 namespace inferno::ops {
 
@@ -12,9 +11,5 @@ namespace inferno::ops {
 
         return ans;
     }
-
-    float relu(float x) { return std::max(0.0f, x); }
-
-    float identity(float x) { return x; }
 
 } // namespace inferno::ops

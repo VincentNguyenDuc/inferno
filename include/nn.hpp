@@ -1,5 +1,6 @@
 #pragma once
 
+#include "activations.hpp"
 #include "ops.hpp"
 #include "random.hpp"
 #include <algorithm>
@@ -8,7 +9,6 @@
 #include <vector>
 
 namespace inferno {
-    using ActFn = std::function<float(float)>;
 
     class Neuron {
     public:
@@ -22,11 +22,13 @@ namespace inferno {
     };
 
     class Layer {
+        using Activation = inferno::activations::Activation;
+
     public:
         size_t input_size;
         size_t output_size;
-        ActFn activate;
-        Layer(size_t input_size, size_t output_size, ActFn activate = inferno::ops::relu);
+        Activation activation;
+        Layer(size_t input_size, size_t output_size, Activation activation);
         std::vector<float> forward(const std::vector<float>& inputs) const;
 
     private:

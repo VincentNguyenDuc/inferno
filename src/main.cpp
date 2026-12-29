@@ -7,8 +7,8 @@
 
 int main() {
     inferno::NeuralNetwork net;
-    net.add(inferno::Layer(2, 8, inferno::ops::relu));
-    net.add(inferno::Layer(8, 1, inferno::ops::identity));
+    net.add(inferno::Layer(2, 8, inferno::activations::relu));
+    net.add(inferno::Layer(8, 1, inferno::activations::identity));
 
     std::vector<float> inputs = {1.0f, 0.0f};
     std::vector<float> targets = {1.0f};
