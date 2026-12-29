@@ -1,20 +1,23 @@
 #include "trainer.hpp"
+#include "losses.hpp"
 
-Trainer::Trainer(NeuralNetwork& net, LossFn loss, float learning_rate)
-    : net(net)
-    , loss(loss)
-    , learning_rate(learning_rate) {}
+namespace inferno {
+    Trainer::Trainer(NeuralNetwork& net, losses::Loss loss, float learning_rate)
+        : net(net)
+        , loss(loss)
+        , learning_rate(learning_rate) {}
 
-float Trainer::step(const std::vector<float>& inputs, const std::vector<float>& targets) {
-    // Forward
-    auto predictions = net.forward(inputs);
+    float Trainer::step(const std::vector<float>& inputs, const std::vector<float>& targets) {
+        // Forward
+        auto predictions = net.forward(inputs);
 
-    // Loss
-    float losses = loss(predictions, targets);
+        // Loss
+        float losses = loss.value(predictions, targets);
 
-    // TODO: Backward
+        // TODO: Backward
 
-    // TODO: Update
+        // TODO: Update
 
-    return losses;
-}
+        return losses;
+    }
+} // namespace inferno

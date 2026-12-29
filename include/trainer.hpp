@@ -1,17 +1,18 @@
 #pragma once
 
+#include "losses.hpp"
 #include "nn.hpp"
-#include <functional>
 
-using LossFn = std::function<float(const std::vector<float>&, const std::vector<float>&)>;
+namespace inferno {
 
-class Trainer {
-public:
-    Trainer(NeuralNetwork& net, LossFn loss, float learning_rate);
-    float step(const std::vector<float>& inputs, const std::vector<float>& targets);
+    class Trainer {
+    public:
+        Trainer(NeuralNetwork& net, losses::Loss loss, float learning_rate);
+        float step(const std::vector<float>& inputs, const std::vector<float>& targets);
 
-private:
-    NeuralNetwork& net;
-    LossFn loss;
-    float learning_rate;
-};
+    private:
+        NeuralNetwork& net;
+        losses::Loss loss;
+        float learning_rate;
+    };
+} // namespace inferno

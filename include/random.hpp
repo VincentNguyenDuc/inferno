@@ -1,7 +1,7 @@
 #pragma once
 #include <random>
 
-namespace Random {
+namespace inferno::random {
 
     inline std::mt19937 engine{std::random_device{}()};
 
@@ -14,4 +14,4 @@ namespace Random {
         std::normal_distribution<float> dist(mean, stddev);
         return dist(engine);
     }
-} // namespace Random
+} // namespace inferno::random
