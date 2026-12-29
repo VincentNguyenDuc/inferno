@@ -1,15 +1,19 @@
-#include "neural_networks.hpp"
+#include "nn.hpp"
+#include "ops.hpp"
+#include "trainer.hpp"
 #include <print>
 #include <vector>
 
-int main(int, char**) {
-    std::vector<float> inputs = {1.0, 2.0, 3.0, 4.0};
-    Neuron neuron1{4, 1.0, {1.0, 2.0, 3.0, 4.0}};
-    Neuron neuron2{4, 1.0, {1.0, 2.0, 3.0, 4.0}};
-    Neuron neuron3{4, 1.0, {1.0, 2.0, 3.0, 4.0}};
-    Neuron neuron4{4, 1.0, {1.0, 2.0, 3.0, 4.0}};
+int main() {
+    NeuralNetwork net;
+    net.add(Layer(2, 8, inferno::ops::relu));
+    net.add(Layer(8, 1, inferno::ops::identity));
 
-    Layer layer{4, {neuron1, neuron2, neuron3, neuron4}};
+    std::vector<float> inputs = {1.0f, 0.0f};
+    std::vector<float> targets = {1.0f};
 
-    std::println("{}", layer.forward(inputs));
+    std::println("predictions: {}", net.forward(inputs));
+
+    Trainer trainer(net, inferno::ops::mse, 0.1f);
+    std::println("loss: {}", trainer.step(inputs, targets));
 }

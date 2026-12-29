@@ -17,3 +17,4 @@ BinPackParameters: false
 BinPackArguments: false
 AlignAfterOpenBracket: BlockIndent
 LambdaBodyIndentation: OuterScope
+NamespaceIndentation: All
