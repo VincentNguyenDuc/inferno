@@ -1,6 +1,8 @@
 #include "nn.hpp"
 #include "ops.hpp"
 
+#include <algorithm>
+
 namespace inferno {
 
     Neuron::Neuron(size_t input_size)

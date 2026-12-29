@@ -3,7 +3,6 @@
 #include "activations.hpp"
 #include "ops.hpp"
 #include "random.hpp"
-#include <algorithm>
 #include <functional>
 #include <random>
 #include <vector>
