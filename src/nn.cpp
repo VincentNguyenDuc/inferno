@@ -9,6 +9,8 @@ namespace inferno {
 
     Neuron::Neuron(size_t input_size)
         : input_size(input_size)
+        , weights(input_size)
+        , weight_gradients(input_size)
         , bias(0.0f) {
         float stddev = std::sqrt(2.0f / input_size);
         std::ranges::generate(weights, [&] { return random::getNormal(0.0f, stddev); });
@@ -37,7 +39,10 @@ namespace inferno {
     Layer::Layer(size_t input_size, size_t output_size, Activation activation)
         : input_size(input_size)
         , output_size(output_size)
-        , activation(activation) {}
+        , activation(activation) {
+        for (size_t i = 0; i < output_size; ++i)
+            neurons.emplace_back(input_size);
+    }
 
     std::vector<float> Layer::forward(const std::vector<float>& inputs) {
         last_inputs = inputs;
