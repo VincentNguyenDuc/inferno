@@ -6,7 +6,7 @@ FMT_FILES := $(wildcard src/*.c) $(wildcard src/*.h) \
 
 BUILD_PRESET ?= debug
 
-.PHONY: init clean install-hooks format build run test perf
+.PHONY: init clean install-hooks format build
 
 init:
 	$(MAKE) install-hooks

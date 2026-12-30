@@ -1,0 +1,117 @@
+{
+  "context": {
+    "date": "2026-12-30T23:09:27+00:00",
+    "host_name": "8a0a4c9cac25",
+    "executable": "./build/release/perf",
+    "num_cpus": 10,
+    "mhz_per_cpu": 48,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+    ],
+    "load_avg": [0.0322266,0.0996094,0.0854492],
+    "library_version": "v1.9.4",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_LayerForward/16",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LayerForward/16",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 10651842,
+      "real_time": 4.8845937538301712e+01,
+      "cpu_time": 4.8815535848165979e+01,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/32",
+      "family_index": 0,
+      "per_family_instance_index": 1,
+      "run_name": "BM_LayerForward/32",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 5760418,
+      "real_time": 1.2452507786767890e+02,
+      "cpu_time": 1.2380143107670310e+02,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/64",
+      "family_index": 0,
+      "per_family_instance_index": 2,
+      "run_name": "BM_LayerForward/64",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 1940224,
+      "real_time": 3.6120350485230654e+02,
+      "cpu_time": 3.6082292250791647e+02,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/128",
+      "family_index": 0,
+      "per_family_instance_index": 3,
+      "run_name": "BM_LayerForward/128",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 582414,
+      "real_time": 1.2001068689966969e+03,
+      "cpu_time": 1.2000560683637414e+03,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/256",
+      "family_index": 0,
+      "per_family_instance_index": 4,
+      "run_name": "BM_LayerForward/256",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 109461,
+      "real_time": 5.8887579411855604e+03,
+      "cpu_time": 5.8884385671609043e+03,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/512",
+      "family_index": 0,
+      "per_family_instance_index": 5,
+      "run_name": "BM_LayerForward/512",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 21910,
+      "real_time": 3.2008548242807410e+04,
+      "cpu_time": 3.1992510862619791e+04,
+      "time_unit": "ns"
+    },
+    {
+      "name": "BM_LayerForward/1024",
+      "family_index": 0,
+      "per_family_instance_index": 6,
+      "run_name": "BM_LayerForward/1024",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 5327,
+      "real_time": 1.3288517627193706e+05,
+      "cpu_time": 1.3287640717101569e+05,
+      "time_unit": "ns"
+    }
+  ]
+}

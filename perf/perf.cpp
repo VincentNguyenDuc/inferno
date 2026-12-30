@@ -18,4 +18,11 @@ static void BM_Dot(benchmark::State& state) {
 }
 BENCHMARK(BM_Dot)->Arg(16)->Arg(256)->Arg(1024)->Arg(2048)->Arg(4096);
 
-BENCHMARK_MAIN();
+static void BM_LayerForward(benchmark::State& state) {
+    size_t size = state.range(0);
+    inferno::Layer layer(size, size, inferno::activations::relu);
+    auto inputs = random_vector(size);
+    for (auto _ : state)
+        benchmark::DoNotOptimize(layer.forward(inputs));
+}
+BENCHMARK(BM_LayerForward)->RangeMultiplier(2)->Range(16, 1024);
