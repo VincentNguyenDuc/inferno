@@ -12,10 +12,11 @@ target_compile_options(inferno PRIVATE -march=native)
 set_source_files_properties(src/ops.cpp PROPERTIES COMPILE_OPTIONS
     "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
-# Executables
-add_executable(xor examples/xor.cpp)
-target_link_libraries(xor PRIVATE inferno)
-
+# Perf
 find_package(benchmark CONFIG REQUIRED)
 add_executable(perf perf/perf.cpp)
 target_link_libraries(perf PRIVATE inferno benchmark::benchmark_main)
+
+# Examples
+add_executable(xor examples/xor.cpp)
+target_link_libraries(xor PRIVATE inferno)
