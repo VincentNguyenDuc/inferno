@@ -15,7 +15,7 @@ namespace inferno {
         , activation(activation)
         , weights_(output_size, std::vector<float>(input_size))
         , weight_gradients_(output_size, std::vector<float>(input_size))
-        , bias_(output_size, 0.0f)
+        , biases_(output_size, 0.0f)
         , bias_gradients_(output_size, 0.0f) {
         float stddev = std::sqrt(2.0f / input_size);
         for (auto& row : weights_)
@@ -25,13 +25,13 @@ namespace inferno {
 
     std::vector<float> Layer::forward(const std::vector<float>& inputs) {
         last_inputs_ = inputs;
-        last_sums_.clear();
-        std::vector<float> ans;
+        last_sums_.resize(output_size);
+        std::vector<float> ans(output_size);
         for (size_t i = 0; i < output_size; ++i) {
             const auto& neuron = weights_[i];
-            float sum = bias_[i] + inferno::ops::dot(neuron, inputs);
-            last_sums_.push_back(sum);
-            ans.push_back(activation.value(sum));
+            float sum = biases_[i] + inferno::ops::dot(neuron, inputs);
+            last_sums_[i] = sum;
+            ans[i] = activation.value(sum);
         }
         return ans;
     }
@@ -40,14 +40,11 @@ namespace inferno {
         std::vector<float> input_gradients(input_size);
         for (size_t j = 0; j < output_size; ++j) {
             float delta = gradient[j] * activation.gradient(last_sums_[j]);
-            std::vector<float> from_neuron(input_size);
             for (size_t i = 0; i < input_size; ++i) {
                 weight_gradients_[j][i] = delta * last_inputs_[i];
-                from_neuron[i] = delta * weights_[j][i];
+                input_gradients[i] = delta * weights_[j][i];
             }
             bias_gradients_[j] = delta;
-            for (size_t i = 0; i < input_size; ++i)
-                input_gradients[i] += from_neuron[i];
         }
         return input_gradients;
     }
@@ -57,7 +54,7 @@ namespace inferno {
         all.reserve(weights_.size() + 1);
         for (std::size_t j = 0; j < weights_.size(); ++j)
             all.push_back({weights_[j], weight_gradients_[j]});
-        all.push_back({bias_, bias_gradients_});
+        all.push_back({biases_, bias_gradients_});
         return all;
     }
 

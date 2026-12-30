@@ -21,7 +21,7 @@ void run(
 
     std::println("=== {} ===", name);
     inferno::Trainer trainer(net, inferno::losses::mse, optimizer);
-    trainer.train(dataset, 500);
+    trainer.train(dataset, 100);
 
     for (const auto& sample : dataset)
         std::println(

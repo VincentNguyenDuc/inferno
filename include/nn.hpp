@@ -23,7 +23,7 @@ namespace inferno {
     private:
         std::vector<std::vector<float>> weights_;
         std::vector<std::vector<float>> weight_gradients_;
-        std::vector<float> bias_;
+        std::vector<float> biases_;
         std::vector<float> bias_gradients_;
         std::vector<float> last_inputs_;
         std::vector<float> last_sums_;
