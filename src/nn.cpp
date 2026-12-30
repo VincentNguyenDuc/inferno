@@ -42,7 +42,7 @@ namespace inferno {
             float delta = gradient[j] * activation.gradient(last_sums_[j]);
             for (size_t i = 0; i < input_size; ++i) {
                 weight_gradients_[j][i] = delta * last_inputs_[i];
-                input_gradients[i] = delta * weights_[j][i];
+                input_gradients[i] += delta * weights_[j][i];
             }
             bias_gradients_[j] = delta;
         }
