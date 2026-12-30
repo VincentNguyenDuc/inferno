@@ -1,9 +1,12 @@
 
 #include "ops.hpp"
 
+#include <cassert>
+
 namespace inferno::ops {
 
     float dot(const std::vector<float>& a, const std::vector<float>& b) {
+        assert(a.size() == b.size());
         size_t s = a.size();
         float ans = 0;
         for (size_t i = 0; i < s; ++i)

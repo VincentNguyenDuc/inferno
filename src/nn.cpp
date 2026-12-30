@@ -2,6 +2,8 @@
 #include "ops.hpp"
 
 #include <algorithm>
+#include <cassert>
+#include <cmath>
 #include <ranges>
 #include <utility>
 
@@ -72,7 +74,11 @@ namespace inferno {
             neuron.update(learning_rate);
     }
 
-    void NeuralNetwork::add(Layer layer) { layers.push_back(std::move(layer)); }
+    void NeuralNetwork::add(Layer layer) {
+        if (!layers.empty())
+            assert(layer.input_size == layers.back().output_size);
+        layers.push_back(std::move(layer));
+    }
 
     std::vector<float> NeuralNetwork::forward(const std::vector<float>& inputs) {
         std::vector<float> current = inputs;

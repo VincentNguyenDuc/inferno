@@ -3,8 +3,6 @@
 #include "activations.hpp"
 #include "ops.hpp"
 #include "random.hpp"
-#include <functional>
-#include <random>
 #include <vector>
 
 namespace inferno {

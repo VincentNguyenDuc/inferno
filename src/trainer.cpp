@@ -9,9 +9,9 @@ namespace inferno {
 
     float Trainer::step(const std::vector<float>& inputs, const std::vector<float>& targets) {
         auto predictions = net.forward(inputs);
-        float losses_value = loss.value(predictions, targets);
+        float loss_value = loss.value(predictions, targets);
         net.backward(loss.gradient(predictions, targets));
         net.update(learning_rate);
-        return losses_value;
+        return loss_value;
     }
 } // namespace inferno
