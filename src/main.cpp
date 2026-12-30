@@ -7,8 +7,8 @@
 
 int main() {
     inferno::NeuralNetwork net;
-    net.add(inferno::Layer(2, 8, inferno::activations::relu));
-    net.add(inferno::Layer(8, 1, inferno::activations::identity));
+    net.add(inferno::Layer(2, 16, inferno::activations::relu));
+    net.add(inferno::Layer(16, 1, inferno::activations::identity));
 
     // XOR: 1 when exactly one input is 1
     const inferno::Dataset dataset = {
