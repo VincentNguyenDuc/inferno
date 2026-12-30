@@ -1,9 +1,9 @@
 #pragma once
 
-#include "activations.hpp"
-#include "ops.hpp"
-#include "optimizers.hpp"
-#include "random.hpp"
+#include <inferno/activations.hpp>
+#include <inferno/ops.hpp>
+#include <inferno/optimizers.hpp>
+#include <inferno/random.hpp>
 #include <vector>
 
 namespace inferno {

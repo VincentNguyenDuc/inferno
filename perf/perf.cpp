@@ -1,22 +1,21 @@
 #include <benchmark/benchmark.h>
+#include <inferno/inferno.hpp>
+#include <vector>
 
-static void BM_StringCreation(benchmark::State& state) {
-    for (auto _ : state) {
-        std::string empty_string;
-        benchmark::DoNotOptimize(empty_string);
+std::vector<float> random_vector(size_t size) {
+    std::vector<float> v(size);
+    for (auto& x : v) {
+        x = inferno::random::getNormal(0.0f, 1.0f);
     }
+    return v;
 }
-// Register the function as a benchmark
-BENCHMARK(BM_StringCreation);
 
-// Define another benchmark
-static void BM_StringCopy(benchmark::State& state) {
-    std::string x = "hello";
-    for (auto _ : state) {
-        std::string copy(x);
-        benchmark::DoNotOptimize(copy);
-    }
+static void BM_Dot(benchmark::State& state) {
+    auto a = random_vector(state.range(0));
+    auto b = random_vector(state.range(0));
+    for (auto _ : state)
+        benchmark::DoNotOptimize(inferno::ops::dot(a, b));
 }
-BENCHMARK(BM_StringCopy);
+BENCHMARK(BM_Dot)->Arg(16)->Arg(256)->Arg(1024)->Arg(2048)->Arg(4096);
 
 BENCHMARK_MAIN();

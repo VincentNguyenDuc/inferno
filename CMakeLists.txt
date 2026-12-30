@@ -13,8 +13,8 @@ set_source_files_properties(src/ops.cpp PROPERTIES COMPILE_OPTIONS
     "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
 # Executables
-add_executable(main src/main.cpp)
-target_link_libraries(main PRIVATE inferno)
+add_executable(xor examples/xor.cpp)
+target_link_libraries(xor PRIVATE inferno)
 
 find_package(benchmark CONFIG REQUIRED)
 add_executable(perf perf/perf.cpp)

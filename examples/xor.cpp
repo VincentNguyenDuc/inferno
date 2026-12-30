@@ -1,9 +1,4 @@
-#include "activations.hpp"
-#include "losses.hpp"
-#include "nn.hpp"
-#include "optimizers.hpp"
-#include "random.hpp"
-#include "trainer.hpp"
+#include <inferno/inferno.hpp>
 
 #include <print>
 #include <string_view>
