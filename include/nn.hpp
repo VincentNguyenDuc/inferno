@@ -8,21 +8,6 @@
 
 namespace inferno {
 
-    class Neuron {
-    public:
-        size_t input_size;
-        Neuron(size_t input_size);
-        float forward(const std::vector<float>& inputs) const;
-        std::vector<float> backward(const std::vector<float>& inputs, float delta);
-        std::vector<optimizers::Parameter> parameters();
-
-    private:
-        std::vector<float> weights;
-        std::vector<float> weight_gradients;
-        float bias;
-        float bias_gradient = 0.0f;
-    };
-
     class Layer {
         using Activation = inferno::activations::Activation;
 
@@ -36,9 +21,12 @@ namespace inferno {
         std::vector<optimizers::Parameter> parameters();
 
     private:
-        std::vector<Neuron> neurons;
-        std::vector<float> last_inputs;
-        std::vector<float> last_sums;
+        std::vector<std::vector<float>> weights_;
+        std::vector<std::vector<float>> weight_gradients_;
+        std::vector<float> bias_;
+        std::vector<float> bias_gradients_;
+        std::vector<float> last_inputs_;
+        std::vector<float> last_sums_;
     };
 
     class NeuralNetwork {

@@ -9,48 +9,28 @@
 
 namespace inferno {
 
-    Neuron::Neuron(size_t input_size)
-        : input_size(input_size)
-        , weights(input_size)
-        , weight_gradients(input_size)
-        , bias(0.0f) {
-        float stddev = std::sqrt(2.0f / input_size);
-        std::ranges::generate(weights, [&] { return random::getNormal(0.0f, stddev); });
-    }
-
-    float Neuron::forward(const std::vector<float>& inputs) const {
-        return bias + inferno::ops::dot(weights, inputs);
-    }
-
-    std::vector<float> Neuron::backward(const std::vector<float>& inputs, float delta) {
-        std::vector<float> input_gradients(input_size);
-        for (size_t i = 0; i < input_size; ++i) {
-            weight_gradients[i] = delta * inputs[i];
-            input_gradients[i] = delta * weights[i];
-        }
-        bias_gradient = delta;
-        return input_gradients;
-    }
-
-    std::vector<optimizers::Parameter> Neuron::parameters() {
-        return {{weights, weight_gradients}, {{&bias, 1}, {&bias_gradient, 1}}};
-    }
-
     Layer::Layer(size_t input_size, size_t output_size, Activation activation)
         : input_size(input_size)
         , output_size(output_size)
-        , activation(activation) {
-        for (size_t i = 0; i < output_size; ++i)
-            neurons.emplace_back(input_size);
+        , activation(activation)
+        , weights_(output_size, std::vector<float>(input_size))
+        , weight_gradients_(output_size, std::vector<float>(input_size))
+        , bias_(output_size, 0.0f)
+        , bias_gradients_(output_size, 0.0f) {
+        float stddev = std::sqrt(2.0f / input_size);
+        for (auto& row : weights_)
+            for (auto& w : row)
+                w = random::getNormal(0.0f, stddev);
     }
 
     std::vector<float> Layer::forward(const std::vector<float>& inputs) {
-        last_inputs = inputs;
-        last_sums.clear();
+        last_inputs_ = inputs;
+        last_sums_.clear();
         std::vector<float> ans;
-        for (const auto& neuron : neurons) {
-            float sum = neuron.forward(inputs);
-            last_sums.push_back(sum);
+        for (size_t i = 0; i < output_size; ++i) {
+            const auto& neuron = weights_[i];
+            float sum = bias_[i] + inferno::ops::dot(neuron, inputs);
+            last_sums_.push_back(sum);
             ans.push_back(activation.value(sum));
         }
         return ans;
@@ -59,8 +39,13 @@ namespace inferno {
     std::vector<float> Layer::backward(const std::vector<float>& gradient) {
         std::vector<float> input_gradients(input_size);
         for (size_t j = 0; j < output_size; ++j) {
-            float delta = gradient[j] * activation.gradient(last_sums[j]);
-            std::vector<float> from_neuron = neurons[j].backward(last_inputs, delta);
+            float delta = gradient[j] * activation.gradient(last_sums_[j]);
+            std::vector<float> from_neuron(input_size);
+            for (size_t i = 0; i < input_size; ++i) {
+                weight_gradients_[j][i] = delta * last_inputs_[i];
+                from_neuron[i] = delta * weights_[j][i];
+            }
+            bias_gradients_[j] = delta;
             for (size_t i = 0; i < input_size; ++i)
                 input_gradients[i] += from_neuron[i];
         }
@@ -69,8 +54,10 @@ namespace inferno {
 
     std::vector<optimizers::Parameter> Layer::parameters() {
         std::vector<optimizers::Parameter> all;
-        for (auto& neuron : neurons)
-            all.append_range(neuron.parameters());
+        all.reserve(weights_.size() + 1);
+        for (std::size_t j = 0; j < weights_.size(); ++j)
+            all.push_back({weights_[j], weight_gradients_[j]});
+        all.push_back({bias_, bias_gradients_});
         return all;
     }
 
