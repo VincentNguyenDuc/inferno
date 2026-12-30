@@ -2,6 +2,9 @@
 
 #include "losses.hpp"
 #include "nn.hpp"
+#include "optimizers.hpp"
+
+#include <vector>
 
 namespace inferno {
 
@@ -14,13 +17,13 @@ namespace inferno {
 
     class Trainer {
     public:
-        Trainer(NeuralNetwork& net, losses::Loss loss, float learning_rate);
+        Trainer(NeuralNetwork& net, losses::Loss loss, optimizers::Optimizer& optimizer);
         float step(const std::vector<float>& inputs, const std::vector<float>& targets);
         void train(const Dataset& samples, size_t epochs);
 
     private:
         NeuralNetwork& net;
         losses::Loss loss;
-        float learning_rate;
+        optimizers::Optimizer& optimizer;
     };
 } // namespace inferno

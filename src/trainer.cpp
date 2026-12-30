@@ -5,16 +5,16 @@
 #include <print>
 
 namespace inferno {
-    Trainer::Trainer(NeuralNetwork& net, losses::Loss loss, float learning_rate)
+    Trainer::Trainer(NeuralNetwork& net, losses::Loss loss, optimizers::Optimizer& optimizer)
         : net(net)
         , loss(loss)
-        , learning_rate(learning_rate) {}
+        , optimizer(optimizer) {}
 
     float Trainer::step(const std::vector<float>& inputs, const std::vector<float>& targets) {
         auto predictions = net.forward(inputs);
         float loss_value = loss.value(predictions, targets);
         net.backward(loss.gradient(predictions, targets));
-        net.update(learning_rate);
+        optimizer.step(net.parameters());
         return loss_value;
     }
 

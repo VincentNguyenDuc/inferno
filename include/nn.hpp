@@ -2,6 +2,7 @@
 
 #include "activations.hpp"
 #include "ops.hpp"
+#include "optimizers.hpp"
 #include "random.hpp"
 #include <vector>
 
@@ -13,7 +14,7 @@ namespace inferno {
         Neuron(size_t input_size);
         float forward(const std::vector<float>& inputs) const;
         std::vector<float> backward(const std::vector<float>& inputs, float delta);
-        void update(float learning_rate);
+        std::vector<optimizers::Parameter> parameters();
 
     private:
         std::vector<float> weights;
@@ -32,7 +33,7 @@ namespace inferno {
         Layer(size_t input_size, size_t output_size, Activation activation);
         std::vector<float> forward(const std::vector<float>& inputs);
         std::vector<float> backward(const std::vector<float>& gradient);
-        void update(float learning_rate);
+        std::vector<optimizers::Parameter> parameters();
 
     private:
         std::vector<Neuron> neurons;
@@ -45,7 +46,7 @@ namespace inferno {
         void add(Layer layer);
         std::vector<float> forward(const std::vector<float>& inputs);
         void backward(std::vector<float>&& gradient);
-        void update(float learning_rate);
+        std::vector<optimizers::Parameter> parameters();
 
     private:
         std::vector<Layer> layers;

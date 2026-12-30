@@ -32,10 +32,8 @@ namespace inferno {
         return input_gradients;
     }
 
-    void Neuron::update(float learning_rate) {
-        for (size_t i = 0; i < input_size; ++i)
-            weights[i] -= learning_rate * weight_gradients[i];
-        bias -= learning_rate * bias_gradient;
+    std::vector<optimizers::Parameter> Neuron::parameters() {
+        return {{weights, weight_gradients}, {{&bias, 1}, {&bias_gradient, 1}}};
     }
 
     Layer::Layer(size_t input_size, size_t output_size, Activation activation)
@@ -69,9 +67,11 @@ namespace inferno {
         return input_gradients;
     }
 
-    void Layer::update(float learning_rate) {
+    std::vector<optimizers::Parameter> Layer::parameters() {
+        std::vector<optimizers::Parameter> all;
         for (auto& neuron : neurons)
-            neuron.update(learning_rate);
+            all.append_range(neuron.parameters());
+        return all;
     }
 
     void NeuralNetwork::add(Layer layer) {
@@ -87,14 +87,15 @@ namespace inferno {
         return current;
     }
 
-    void NeuralNetwork::update(float learning_rate) {
-        for (auto& layer : layers)
-            layer.update(learning_rate);
-    }
-
     void NeuralNetwork::backward(std::vector<float>&& gradient) {
         for (auto& layer : std::views::reverse(layers)) {
             gradient = layer.backward(gradient);
         }
+    }
+    std::vector<optimizers::Parameter> NeuralNetwork::parameters() {
+        std::vector<optimizers::Parameter> all;
+        for (auto& layer : layers)
+            all.append_range(layer.parameters());
+        return all;
     }
 } // namespace inferno
