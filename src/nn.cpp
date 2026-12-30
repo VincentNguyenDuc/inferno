@@ -1,5 +1,5 @@
+#include <inferno/linalg.hpp>
 #include <inferno/nn.hpp>
-#include <inferno/ops.hpp>
 
 #include <algorithm>
 #include <cassert>
@@ -29,7 +29,7 @@ namespace inferno {
         std::vector<float> ans(output_size);
         for (size_t i = 0; i < output_size; ++i) {
             const auto& neuron = weights_[i];
-            float sum = biases_[i] + inferno::ops::dot(neuron, inputs);
+            float sum = biases_[i] + inferno::linalg::dot(neuron, inputs);
             last_sums_[i] = sum;
             ans[i] = activation.value(sum);
         }

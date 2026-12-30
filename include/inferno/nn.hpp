@@ -1,7 +1,7 @@
 #pragma once
 
 #include <inferno/activations.hpp>
-#include <inferno/ops.hpp>
+#include <inferno/linalg.hpp>
 #include <inferno/optimizers.hpp>
 #include <inferno/random.hpp>
 #include <vector>

@@ -2,8 +2,8 @@
 
 #include <vector>
 
-namespace inferno::ops {
+namespace inferno::linalg {
 
     float dot(const std::vector<float>& a, const std::vector<float>& b);
 
-} // namespace inferno::ops
+} // namespace inferno::linalg

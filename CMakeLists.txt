@@ -6,10 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Inferno
-add_library(inferno src/nn.cpp src/ops.cpp src/trainer.cpp src/losses.cpp src/activations.cpp src/optimizers.cpp)
+add_library(inferno src/nn.cpp src/linalg.cpp src/trainer.cpp src/losses.cpp src/activations.cpp src/optimizers.cpp)
 target_include_directories(inferno PUBLIC include)
 target_compile_options(inferno PRIVATE -march=native)
-set_source_files_properties(src/ops.cpp PROPERTIES COMPILE_OPTIONS
+set_source_files_properties(src/linalg.cpp PROPERTIES COMPILE_OPTIONS
     "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
 # Perf
