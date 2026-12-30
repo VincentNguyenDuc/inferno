@@ -1,7 +1,8 @@
+#include "activations.hpp"
 #include "losses.hpp"
 #include "nn.hpp"
-#include "ops.hpp"
 #include "trainer.hpp"
+
 #include <print>
 #include <vector>
 
@@ -10,11 +11,19 @@ int main() {
     net.add(inferno::Layer(2, 8, inferno::activations::relu));
     net.add(inferno::Layer(8, 1, inferno::activations::identity));
 
-    std::vector<float> inputs = {1.0f, 0.0f};
-    std::vector<float> targets = {1.0f};
+    // XOR: 1 when exactly one input is 1
+    const std::vector<inferno::Sample> samples = {
+        {{0.0f, 0.0f}, {0.0f}},
+        {{0.0f, 1.0f}, {1.0f}},
+        {{1.0f, 0.0f}, {1.0f}},
+        {{1.0f, 1.0f}, {0.0f}},
+    };
 
-    std::println("predictions: {}", net.forward(inputs));
+    inferno::Trainer trainer(net, inferno::losses::mse, 0.05f);
+    trainer.train(samples, 500);
 
-    inferno::Trainer trainer(net, inferno::losses::mse, 0.1f);
-    std::println("loss: {}", trainer.step(inputs, targets));
+    for (const auto& example : samples)
+        std::println(
+            "{} -> {}, target {}", example.inputs, net.forward(example.inputs), example.targets
+        );
 }

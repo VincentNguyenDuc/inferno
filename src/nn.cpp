@@ -61,7 +61,7 @@ namespace inferno {
     std::vector<float> Layer::backward(const std::vector<float>& gradient) {
         std::vector<float> input_gradients(input_size);
         for (size_t j = 0; j < output_size; ++j) {
-            float delta = gradient[j] * activation.gradient(last_sums[j]); // δ = g ⊙ f′(z)
+            float delta = gradient[j] * activation.gradient(last_sums[j]);
             std::vector<float> from_neuron = neurons[j].backward(last_inputs, delta);
             for (size_t i = 0; i < input_size; ++i)
                 input_gradients[i] += from_neuron[i];
