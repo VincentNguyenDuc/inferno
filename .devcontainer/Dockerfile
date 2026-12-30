@@ -28,6 +28,7 @@ RUN git clone --depth 1 https://github.com/microsoft/vcpkg /opt/vcpkg \
     && ln -s /opt/vcpkg/vcpkg /usr/local/bin/vcpkg
 
 ENV VCPKG_ROOT=/opt/vcpkg
+ENV VCPKG_FORCE_SYSTEM_BINARIES=1
 
 WORKDIR /workspace
 
