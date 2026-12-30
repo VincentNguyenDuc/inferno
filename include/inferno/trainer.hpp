@@ -1,8 +1,8 @@
 #pragma once
 
-#include "losses.hpp"
-#include "nn.hpp"
-#include "optimizers.hpp"
+#include <inferno/losses.hpp>
+#include <inferno/nn.hpp>
+#include <inferno/optimizers.hpp>
 
 #include <vector>
 

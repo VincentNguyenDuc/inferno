@@ -1,5 +1,5 @@
 
-#include "ops.hpp"
+#include <inferno/ops.hpp>
 
 #include <cassert>
 

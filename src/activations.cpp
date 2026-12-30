@@ -1,4 +1,4 @@
-#include "activations.hpp"
+#include <inferno/activations.hpp>
 
 #include <algorithm>
 

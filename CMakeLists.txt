@@ -5,8 +5,17 @@ set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Inferno
 add_library(inferno src/nn.cpp src/ops.cpp src/trainer.cpp src/losses.cpp src/activations.cpp src/optimizers.cpp)
 target_include_directories(inferno PUBLIC include)
+target_compile_options(inferno PRIVATE -march=native)
+set_source_files_properties(src/ops.cpp PROPERTIES COMPILE_OPTIONS
+    "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
-add_executable(main src/main.cpp)
-target_link_libraries(main PRIVATE inferno)
+# Executables
+add_executable(xor examples/xor.cpp)
+target_link_libraries(xor PRIVATE inferno)
+
+find_package(benchmark CONFIG REQUIRED)
+add_executable(perf perf/perf.cpp)
+target_link_libraries(perf PRIVATE inferno benchmark::benchmark_main)

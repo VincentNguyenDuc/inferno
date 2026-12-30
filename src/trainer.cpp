@@ -1,5 +1,5 @@
-#include "trainer.hpp"
-#include "losses.hpp"
+#include <inferno/losses.hpp>
+#include <inferno/trainer.hpp>
 
 #include <cassert>
 #include <print>

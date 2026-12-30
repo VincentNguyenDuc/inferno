@@ -1,4 +1,4 @@
-#include "losses.hpp"
+#include <inferno/losses.hpp>
 
 #include <cassert>
 

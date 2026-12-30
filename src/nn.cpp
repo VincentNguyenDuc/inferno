@@ -1,5 +1,5 @@
-#include "nn.hpp"
-#include "ops.hpp"
+#include <inferno/nn.hpp>
+#include <inferno/ops.hpp>
 
 #include <algorithm>
 #include <cassert>
