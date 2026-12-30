@@ -10,11 +10,13 @@ namespace inferno {
         std::vector<float> targets;
     };
 
+    using Dataset = std::vector<Sample>;
+
     class Trainer {
     public:
         Trainer(NeuralNetwork& net, losses::Loss loss, float learning_rate);
         float step(const std::vector<float>& inputs, const std::vector<float>& targets);
-        void train(const std::vector<Sample>& samples, size_t epochs);
+        void train(const Dataset& samples, size_t epochs);
 
     private:
         NeuralNetwork& net;

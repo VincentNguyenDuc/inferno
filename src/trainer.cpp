@@ -18,13 +18,13 @@ namespace inferno {
         return loss_value;
     }
 
-    void Trainer::train(const std::vector<Sample>& samples, size_t epochs) {
-        assert(!samples.empty());
+    void Trainer::train(const Dataset& dataset, size_t epochs) {
+        assert(!dataset.empty());
         for (size_t epoch = 0; epoch < epochs; ++epoch) {
             float total = 0.0f;
-            for (const auto& example : samples)
-                total += step(example.inputs, example.targets);
-            std::println("epoch {}: loss {}", epoch, total / samples.size());
+            for (const auto& sample : dataset)
+                total += step(sample.inputs, sample.targets);
+            std::println("epoch {}: loss {}", epoch, total / dataset.size());
         }
     }
 } // namespace inferno

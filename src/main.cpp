@@ -4,7 +4,6 @@
 #include "trainer.hpp"
 
 #include <print>
-#include <vector>
 
 int main() {
     inferno::NeuralNetwork net;
@@ -12,7 +11,7 @@ int main() {
     net.add(inferno::Layer(8, 1, inferno::activations::identity));
 
     // XOR: 1 when exactly one input is 1
-    const std::vector<inferno::Sample> samples = {
+    const inferno::Dataset dataset = {
         {{0.0f, 0.0f}, {0.0f}},
         {{0.0f, 1.0f}, {1.0f}},
         {{1.0f, 0.0f}, {1.0f}},
@@ -20,10 +19,10 @@ int main() {
     };
 
     inferno::Trainer trainer(net, inferno::losses::mse, 0.05f);
-    trainer.train(samples, 500);
+    trainer.train(dataset, 500);
 
-    for (const auto& example : samples)
+    for (const auto& sample : dataset)
         std::println(
-            "{} -> {}, target {}", example.inputs, net.forward(example.inputs), example.targets
+            "{} -> {}, target {}", sample.inputs, net.forward(sample.inputs), sample.targets
         );
 }
