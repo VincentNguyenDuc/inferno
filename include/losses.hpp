@@ -10,10 +10,11 @@ namespace inferno::losses {
             gradient;
     };
 
+    // MSE
     float mse_value(const std::vector<float>& predictions, const std::vector<float>& targets);
     std::vector<float> mse_gradient(
         const std::vector<float>& predictions, const std::vector<float>& targets
     );
-
     inline const Loss mse(mse_value, mse_gradient);
+
 } // namespace inferno::losses
