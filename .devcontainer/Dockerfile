@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim AS base
+FROM gcc:16-trixie AS base
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
@@ -28,6 +28,7 @@ RUN git clone --depth 1 https://github.com/microsoft/vcpkg /opt/vcpkg \
     && ln -s /opt/vcpkg/vcpkg /usr/local/bin/vcpkg
 
 ENV VCPKG_ROOT=/opt/vcpkg
+ENV VCPKG_FORCE_SYSTEM_BINARIES=1
 
 WORKDIR /workspace
 

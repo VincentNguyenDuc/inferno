@@ -1,6 +1,6 @@
 BasedOnStyle: LLVM
 Language: Cpp
-Standard: c++17
+Standard: Latest
 ColumnLimit: 100
 AccessModifierOffset: -4
 IndentWidth: 4
@@ -17,3 +17,4 @@ BinPackParameters: false
 BinPackArguments: false
 AlignAfterOpenBracket: BlockIndent
 LambdaBodyIndentation: OuterScope
+NamespaceIndentation: All
