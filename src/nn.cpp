@@ -13,49 +13,28 @@ namespace inferno {
         : input_size(input_size)
         , output_size(output_size)
         , activation(activation)
-        , weights_(output_size, std::vector<float>(input_size))
-        , weight_gradients_(output_size, std::vector<float>(input_size))
-        , biases_(output_size, 0.0f)
-        , bias_gradients_(output_size, 0.0f) {
+        , weights_(output_size, input_size)
+        , weight_gradients_(output_size, input_size)
+        , biases_(output_size)
+        , bias_gradients_(output_size) {
         float stddev = std::sqrt(2.0f / input_size);
-        for (auto& row : weights_)
-            for (auto& w : row)
+        for (size_t j = 0; j < output_size; ++j)
+            for (auto& w : weights_[j])
                 w = random::getNormal(0.0f, stddev);
     }
 
-    std::vector<float> Layer::forward(const std::vector<float>& inputs) {
+    linalg::Vector Layer::forward(const linalg::Vector& inputs) {
         last_inputs_ = inputs;
-        last_sums_.resize(output_size);
-        std::vector<float> ans(output_size);
-        for (size_t i = 0; i < output_size; ++i) {
-            const auto& neuron = weights_[i];
-            float sum = biases_[i] + inferno::linalg::dot(neuron, inputs);
-            last_sums_[i] = sum;
-            ans[i] = activation.value(sum);
-        }
-        return ans;
+        last_sums_ = linalg::add(linalg::matvec(weights_, inputs), biases_); // z = Wx + b
+        return linalg::map(activation.value, last_sums_);                    // a = f(z)
     }
 
-    std::vector<float> Layer::backward(const std::vector<float>& gradient) {
-        std::vector<float> input_gradients(input_size);
-        for (size_t j = 0; j < output_size; ++j) {
-            float delta = gradient[j] * activation.gradient(last_sums_[j]);
-            for (size_t i = 0; i < input_size; ++i) {
-                weight_gradients_[j][i] = delta * last_inputs_[i];
-                input_gradients[i] += delta * weights_[j][i];
-            }
-            bias_gradients_[j] = delta;
-        }
-        return input_gradients;
-    }
-
-    std::vector<optimizers::Parameter> Layer::parameters() {
-        std::vector<optimizers::Parameter> all;
-        all.reserve(weights_.size() + 1);
-        for (std::size_t j = 0; j < weights_.size(); ++j)
-            all.push_back({weights_[j], weight_gradients_[j]});
-        all.push_back({biases_, bias_gradients_});
-        return all;
+    linalg::Vector Layer::backward(const linalg::Vector& gradient) {
+        auto slopes = linalg::map(activation.gradient, last_sums_);
+        auto delta = linalg::hadamard(gradient, slopes);           // δ  = g ⊙ f'(z)
+        weight_gradients_ = linalg::outer(delta, last_inputs_);    // dW = δxᵀ
+        bias_gradients_ = delta;                                   // db = δ
+        return linalg::matvec(linalg::transpose(weights_), delta); // Wᵀδ
     }
 
     void NeuralNetwork::add(Layer layer) {
@@ -64,14 +43,14 @@ namespace inferno {
         layers.push_back(std::move(layer));
     }
 
-    std::vector<float> NeuralNetwork::forward(const std::vector<float>& inputs) {
-        std::vector<float> current = inputs;
+    linalg::Vector NeuralNetwork::forward(const linalg::Vector& inputs) {
+        linalg::Vector current = inputs;
         for (Layer& layer : layers)
             current = layer.forward(current);
         return current;
     }
 
-    void NeuralNetwork::backward(std::vector<float>&& gradient) {
+    void NeuralNetwork::backward(linalg::Vector&& gradient) {
         for (auto& layer : std::views::reverse(layers)) {
             gradient = layer.backward(gradient);
         }

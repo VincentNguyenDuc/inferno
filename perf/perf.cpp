@@ -2,11 +2,10 @@
 #include <inferno/inferno.hpp>
 #include <vector>
 
-std::vector<float> random_vector(size_t size) {
-    std::vector<float> v(size);
-    for (auto& x : v) {
+inferno::linalg::Vector random_vector(size_t size) {
+    inferno::linalg::Vector v(size);
+    for (auto& x : v)
         x = inferno::random::getNormal(0.0f, 1.0f);
-    }
     return v;
 }
 

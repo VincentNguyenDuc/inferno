@@ -1,27 +1,25 @@
+#include <cassert>
+#include <inferno/linalg.hpp>
 #include <inferno/losses.hpp>
 
-#include <cassert>
+namespace inferno::losses {
+    float mse_value(const linalg::Vector& predictions, const linalg::Vector& targets) {
+        assert(predictions.size() == targets.size());
 
-float inferno::losses::mse_value(
-    const std::vector<float>& predictions, const std::vector<float>& targets
-) {
-    assert(predictions.size() == targets.size());
-
-    float sum = 0.0f;
-    for (size_t i = 0; i < predictions.size(); ++i) {
-        float diff = predictions[i] - targets[i];
-        sum += diff * diff;
+        float sum = 0.0f;
+        for (size_t i = 0; i < predictions.size(); ++i) {
+            float diff = predictions[i] - targets[i];
+            sum += diff * diff;
+        }
+        return sum / predictions.size();
     }
-    return sum / predictions.size();
-}
 
-std::vector<float> inferno::losses::mse_gradient(
-    const std::vector<float>& predictions, const std::vector<float>& targets
-) {
-    assert(predictions.size() == targets.size());
+    linalg::Vector mse_gradient(const linalg::Vector& predictions, const linalg::Vector& targets) {
+        assert(predictions.size() == targets.size());
 
-    std::vector<float> gradient(predictions.size());
-    for (size_t i = 0; i < predictions.size(); ++i)
-        gradient[i] = 2.0f * (predictions[i] - targets[i]) / predictions.size();
-    return gradient;
-}
+        linalg::Vector gradient(predictions.size());
+        for (size_t i = 0; i < predictions.size(); ++i)
+            gradient[i] = 2.0f * (predictions[i] - targets[i]) / predictions.size();
+        return gradient;
+    }
+} // namespace inferno::losses

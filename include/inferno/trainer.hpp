@@ -9,8 +9,8 @@
 namespace inferno {
 
     struct Sample {
-        std::vector<float> inputs;
-        std::vector<float> targets;
+        linalg::Vector inputs;
+        linalg::Vector targets;
     };
 
     using Dataset = std::vector<Sample>;
@@ -18,7 +18,7 @@ namespace inferno {
     class Trainer {
     public:
         Trainer(NeuralNetwork& net, losses::Loss loss, optimizers::Optimizer& optimizer);
-        float step(const std::vector<float>& inputs, const std::vector<float>& targets);
+        float step(const linalg::Vector& inputs, const linalg::Vector& targets);
         void train(const Dataset& samples, size_t epochs);
 
     private:

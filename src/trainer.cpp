@@ -10,7 +10,7 @@ namespace inferno {
         , loss(loss)
         , optimizer(optimizer) {}
 
-    float Trainer::step(const std::vector<float>& inputs, const std::vector<float>& targets) {
+    float Trainer::step(const linalg::Vector& inputs, const linalg::Vector& targets) {
         auto predictions = net.forward(inputs);
         float loss_value = loss.value(predictions, targets);
         net.backward(loss.gradient(predictions, targets));
