@@ -12,6 +12,15 @@ target_compile_options(inferno PRIVATE -march=native)
 set_source_files_properties(src/linalg.cpp PROPERTIES COMPILE_OPTIONS
     "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
+# Tests
+enable_testing()
+find_package(GTest CONFIG REQUIRED)
+add_executable(tests tests/linalg_test.cpp)
+target_link_libraries(tests PRIVATE inferno GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(tests)
+
 # Perf
 find_package(benchmark CONFIG REQUIRED)
 add_executable(perf perf/perf.cpp)
