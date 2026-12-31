@@ -1,20 +1,17 @@
 #pragma once
 
+#include "linalg.hpp"
 #include <functional>
-#include <vector>
 
 namespace inferno::losses {
     struct Loss {
-        std::function<float(const std::vector<float>&, const std::vector<float>&)> value;
-        std::function<std::vector<float>(const std::vector<float>&, const std::vector<float>&)>
-            gradient;
+        std::function<float(const linalg::Vector&, const linalg::Vector&)> value;
+        std::function<linalg::Vector(const linalg::Vector&, const linalg::Vector&)> gradient;
     };
 
     // MSE
-    float mse_value(const std::vector<float>& predictions, const std::vector<float>& targets);
-    std::vector<float> mse_gradient(
-        const std::vector<float>& predictions, const std::vector<float>& targets
-    );
+    float mse_value(const linalg::Vector& predictions, const linalg::Vector& targets);
+    linalg::Vector mse_gradient(const linalg::Vector& predictions, const linalg::Vector& targets);
     inline const Loss mse(mse_value, mse_gradient);
 
 } // namespace inferno::losses

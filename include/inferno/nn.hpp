@@ -1,7 +1,7 @@
 #pragma once
 
 #include <inferno/activations.hpp>
-#include <inferno/ops.hpp>
+#include <inferno/linalg.hpp>
 #include <inferno/optimizers.hpp>
 #include <inferno/random.hpp>
 #include <vector>
@@ -16,24 +16,24 @@ namespace inferno {
         size_t output_size;
         Activation activation;
         Layer(size_t input_size, size_t output_size, Activation activation);
-        std::vector<float> forward(const std::vector<float>& inputs);
-        std::vector<float> backward(const std::vector<float>& gradient);
+        linalg::Vector forward(const linalg::Vector& inputs);
+        linalg::Vector backward(const linalg::Vector& gradient);
         std::vector<optimizers::Parameter> parameters();
 
     private:
-        std::vector<std::vector<float>> weights_;
-        std::vector<std::vector<float>> weight_gradients_;
-        std::vector<float> biases_;
-        std::vector<float> bias_gradients_;
-        std::vector<float> last_inputs_;
-        std::vector<float> last_sums_;
+        linalg::Matrix weights_;
+        linalg::Matrix weight_gradients_;
+        linalg::Vector biases_;
+        linalg::Vector bias_gradients_;
+        linalg::Vector last_inputs_;
+        linalg::Vector last_sums_;
     };
 
     class NeuralNetwork {
     public:
         void add(Layer layer);
-        std::vector<float> forward(const std::vector<float>& inputs);
-        void backward(std::vector<float>&& gradient);
+        linalg::Vector forward(const linalg::Vector& inputs);
+        void backward(linalg::Vector&& gradient);
         std::vector<optimizers::Parameter> parameters();
 
     private:
