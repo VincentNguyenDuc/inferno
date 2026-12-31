@@ -37,6 +37,15 @@ namespace inferno {
         return linalg::matvec(linalg::transpose(weights_), delta); // Wᵀδ
     }
 
+    std::vector<optimizers::Parameter> Layer::parameters() {
+        std::vector<optimizers::Parameter> all;
+        all.reserve(weights_.rows() + 1);
+        for (size_t j = 0; j < weights_.rows(); ++j)
+            all.push_back({weights_[j], weight_gradients_[j]});
+        all.push_back({biases_, bias_gradients_});
+        return all;
+    }
+
     void NeuralNetwork::add(Layer layer) {
         if (!layers.empty())
             assert(layer.input_size == layers.back().output_size);
