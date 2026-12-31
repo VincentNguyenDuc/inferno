@@ -52,5 +52,7 @@ namespace inferno::linalg {
     Matrix outer(const Vector& a, const Vector& b);
     Vector map(const std::function<float(float)>& f, const Vector& v);
     Vector hadamard(const Vector& a, const Vector& b);
+    Vector softmax(std::span<const float> scores);
+    Matrix matmul(const Matrix& A, const Matrix& B);
 
 } // namespace inferno::linalg

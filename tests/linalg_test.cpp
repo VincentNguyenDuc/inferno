@@ -49,6 +49,18 @@ TEST(Linalg, DotOfLongVectors) {
     EXPECT_FLOAT_EQ(dot(a, b), 2006);
 }
 
+TEST(Linalg, Softmax) {
+    auto result = softmax(Vector{1, 2, 3});
+    ASSERT_EQ(result.size(), 3);
+    EXPECT_NEAR(result[0], 0.0900f, 1e-4f);
+    EXPECT_NEAR(result[1], 0.2447f, 1e-4f);
+    EXPECT_NEAR(result[2], 0.6652f, 1e-4f);
+}
+
+TEST(Linalg, SoftmaxOfLargeScores) {
+    expect_equal(softmax(Vector{1000, 1000}), Vector{0.5f, 0.5f});
+}
+
 TEST(Linalg, Add) { expect_equal(add(Vector{1, 2, 3}, Vector{10, 20, 30}), Vector{11, 22, 33}); }
 
 TEST(Linalg, Hadamard) {

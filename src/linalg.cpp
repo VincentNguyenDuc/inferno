@@ -1,6 +1,8 @@
 #include <inferno/linalg.hpp>
 
+#include <algorithm>
 #include <cassert>
+#include <cmath>
 
 namespace inferno::linalg {
 
@@ -61,6 +63,35 @@ namespace inferno::linalg {
         Vector result(a.size());
         for (size_t i = 0; i < a.size(); ++i)
             result[i] = a[i] * b[i];
+        return result;
+    }
+
+    Vector softmax(std::span<const float> scores) {
+        assert(!scores.empty());
+        float max = std::ranges::max(scores);
+        linalg::Vector result(scores.size());
+        float sum = 0.0f;
+        for (size_t i = 0; i < scores.size(); ++i) {
+            result[i] = std::exp(scores[i] - max); // safe softmax
+            sum += result[i];
+        }
+
+        for (float& r : result)
+            r /= sum;
+
+        return result;
+    }
+
+    Matrix matmul(const Matrix& a, const Matrix& b) {
+        assert(a.cols() == b.rows());
+        Matrix result(a.rows(), b.cols()); // starts at 0
+
+        // Loop interchange
+        for (size_t r = 0; r < a.rows(); ++r)
+            for (size_t k = 0; k < a.cols(); ++k)
+                for (size_t c = 0; c < b.cols(); ++c)
+                    result[r][c] += a[r][k] * b[k][c];
+
         return result;
     }
 
