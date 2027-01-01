@@ -3,39 +3,42 @@
 #include <print>
 #include <string_view>
 
-void run(
-    std::string_view name,
-    inferno::optimizers::Optimizer& optimizer,
-    const inferno::Dataset& dataset
-) {
-    inferno::random::engine.seed(42); // same starting weights for every optimizer
+using namespace inferno;
 
-    inferno::NeuralNetwork net;
-    net.add(inferno::Layer(2, 16, inferno::activations::relu));
-    net.add(inferno::Layer(16, 1, inferno::activations::identity));
+void run(std::string_view name, optimizers::Optimizer& optimizer, const Dataset<2, 1>& dataset) {
+    random::engine.seed(42); // same starting weights for every optimizer
+
+    Linear<2, 16> hidden(activations::relu);
+    Linear<16, 1> output(activations::identity);
+    NeuralNetwork net(hidden, output);
 
     std::println("=== {} ===", name);
-    inferno::Trainer trainer(net, inferno::losses::mse, optimizer);
+    Trainer trainer(net, losses::mse, optimizer);
     trainer.train(dataset, 100);
 
-    for (const auto& sample : dataset)
+    for (const auto& sample : dataset) {
+        const auto prediction = net.forward(sample.inputs);
         std::println(
-            "{} -> {}, target {}", sample.inputs, net.forward(sample.inputs), sample.targets
+            "{} -> {}, target {}",
+            sample.inputs.values(),
+            prediction.values(),
+            sample.targets.values()
         );
+    }
 }
 
 int main() {
-    // XOR: 1 when exactly one input is 1
-    const inferno::Dataset dataset = {
-        {{0.0f, 0.0f}, {0.0f}},
-        {{0.0f, 1.0f}, {1.0f}},
-        {{1.0f, 0.0f}, {1.0f}},
-        {{1.0f, 1.0f}, {0.0f}},
+    // XOR: 1 when exactly one input is 1. Each sample is one row.
+    const Dataset<2, 1> dataset = {
+        {Tensor<1, 2>{0, 0}, Tensor<1, 1>{0}},
+        {Tensor<1, 2>{0, 1}, Tensor<1, 1>{1}},
+        {Tensor<1, 2>{1, 0}, Tensor<1, 1>{1}},
+        {Tensor<1, 2>{1, 1}, Tensor<1, 1>{0}},
     };
 
-    inferno::optimizers::SGD sgd(0.05f);
-    inferno::optimizers::Momentum momentum(0.005f);
-    inferno::optimizers::Adam adam(0.01f);
+    optimizers::SGD sgd(0.05f);
+    optimizers::Momentum momentum(0.005f);
+    optimizers::Adam adam(0.01f);
 
     run("SGD", sgd, dataset);
     run("Momentum", momentum, dataset);

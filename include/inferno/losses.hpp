@@ -1,17 +1,40 @@
 #pragma once
 
-#include "linalg.hpp"
-#include <functional>
+#include <inferno/tensor.hpp>
+
+#include <cassert>
 
 namespace inferno::losses {
-    struct Loss {
-        std::function<float(const linalg::Vector&, const linalg::Vector&)> value;
-        std::function<linalg::Vector(const linalg::Vector&, const linalg::Vector&)> gradient;
+
+    // Mean squared error, over all entries.
+    struct MSE {
+        template <AnyTensor T>
+        float value(const T& predictions, const T& targets) const {
+            assert(predictions.shape() == targets.shape());
+            const auto p = predictions.values();
+            const auto y = targets.values();
+
+            float sum = 0.0f;
+            for (size_t i = 0; i < p.size(); ++i) {
+                const float diff = p[i] - y[i];
+                sum += diff * diff;
+            }
+            return sum / p.size();
+        }
+
+        template <AnyTensor T>
+        T gradient(const T& predictions, const T& targets) const {
+            assert(predictions.shape() == targets.shape());
+            const auto p = predictions.values();
+            const auto y = targets.values();
+
+            T result(predictions.shape());
+            for (size_t i = 0; i < p.size(); ++i)
+                result.values()[i] = 2.0f * (p[i] - y[i]) / p.size();
+            return result;
+        }
     };
 
-    // MSE
-    float mse_value(const linalg::Vector& predictions, const linalg::Vector& targets);
-    linalg::Vector mse_gradient(const linalg::Vector& predictions, const linalg::Vector& targets);
-    inline const Loss mse(mse_value, mse_gradient);
+    inline constexpr MSE mse;
 
 } // namespace inferno::losses

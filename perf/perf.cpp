@@ -1,27 +1,34 @@
 #include <benchmark/benchmark.h>
 #include <inferno/inferno.hpp>
+
+#include <span>
 #include <vector>
 
-inferno::linalg::Vector random_vector(size_t size) {
-    inferno::linalg::Vector v(size);
-    for (auto& x : v)
+static void fill_random(std::span<float> values) {
+    for (float& x : values)
         x = inferno::random::getNormal(0.0f, 1.0f);
-    return v;
 }
 
 static void BM_Dot(benchmark::State& state) {
-    auto a = random_vector(state.range(0));
-    auto b = random_vector(state.range(0));
+    std::vector<float> a(state.range(0)), b(state.range(0));
+    fill_random(a);
+    fill_random(b);
     for (auto _ : state)
-        benchmark::DoNotOptimize(inferno::linalg::dot(a, b));
+        benchmark::DoNotOptimize(inferno::ops::dot(a, b));
 }
 BENCHMARK(BM_Dot)->Arg(16)->Arg(256)->Arg(1024)->Arg(2048)->Arg(4096);
 
-static void BM_LayerForward(benchmark::State& state) {
-    size_t size = state.range(0);
-    inferno::Layer layer(size, size, inferno::activations::relu);
-    auto inputs = random_vector(size);
+// The size is part of the type, so each size is its own benchmark.
+template <size_t Size>
+static void BM_LinearForward(benchmark::State& state) {
+    inferno::Linear<Size, Size> layer(inferno::activations::relu);
+    inferno::Tensor<1, Size> row;
+    fill_random(row.values());
+    const inferno::Tensor<inferno::Dynamic, Size> inputs = row;
     for (auto _ : state)
         benchmark::DoNotOptimize(layer.forward(inputs));
 }
-BENCHMARK(BM_LayerForward)->RangeMultiplier(2)->Range(16, 1024);
+BENCHMARK(BM_LinearForward<16>);
+BENCHMARK(BM_LinearForward<64>);
+BENCHMARK(BM_LinearForward<256>);
+BENCHMARK(BM_LinearForward<1024>);
