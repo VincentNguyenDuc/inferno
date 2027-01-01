@@ -8,7 +8,6 @@
 #include <mdspan>
 #include <span>
 #include <type_traits>
-#include <utility>
 #include <vector>
 
 namespace inferno {
@@ -96,5 +95,14 @@ namespace inferno {
 
     // Can these two sizes be equal? If one is dynamic, only an assert can tell.
     constexpr bool compatible(size_t a, size_t b) { return a == b || a == Dynamic || b == Dynamic; }
+
+    template <typename T>
+    inline constexpr bool is_tensor = false; // most types aren't tensors
+
+    template <size_t... Dims>
+    inline constexpr bool is_tensor<Tensor<Dims...>> = true; // these are
+
+    template <typename T>
+    concept AnyTensor = is_tensor<T>;
 
 } // namespace inferno
