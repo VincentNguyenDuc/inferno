@@ -8,14 +8,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Inferno
 add_library(inferno src/nn.cpp src/linalg.cpp src/trainer.cpp src/losses.cpp src/activations.cpp src/optimizers.cpp)
 target_include_directories(inferno PUBLIC include)
-target_compile_options(inferno PRIVATE -march=native)
+target_compile_options(inferno PUBLIC -march=native)
 set_source_files_properties(src/linalg.cpp PROPERTIES COMPILE_OPTIONS
     "-fassociative-math;-fno-signed-zeros;-fno-trapping-math;-fopt-info-vec")
 
 # Tests
 enable_testing()
 find_package(GTest CONFIG REQUIRED)
-add_executable(tests tests/linalg_test.cpp)
+add_executable(tests tests/tensor_test.cpp tests/linalg_test.cpp tests/nn_test.cpp)
 target_link_libraries(tests PRIVATE inferno GTest::gtest_main)
 
 include(GoogleTest)
