@@ -1,7 +1,10 @@
 #pragma once
 
-#include "inferno/tensor.hpp"
+#include <inferno/tensor.hpp>
 
+#include <algorithm>
+#include <cassert>
+#include <cmath>
 #include <cstddef>
 #include <functional>
 #include <span>
