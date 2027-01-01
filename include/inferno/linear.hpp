@@ -1,7 +1,7 @@
 #pragma once
 
 #include <inferno/activations.hpp>
-#include <inferno/linalg.hpp>
+#include <inferno/ops.hpp>
 #include <inferno/optimizers.hpp>
 #include <inferno/random.hpp>
 #include <inferno/tensor.hpp>
@@ -28,18 +28,16 @@ namespace inferno {
 
         Tensor<Dynamic, Out> forward(const Tensor<Dynamic, In>& inputs) {
             last_inputs_ = inputs;
-            last_sums_ =
-                linalg::add_to_rows(linalg::matmul(inputs, weights_), biases_); // Z = X W + b
-            return linalg::map(activation_.value, last_sums_);                  // A = f(Z)
+            last_sums_ = ops::add_to_rows(ops::matmul(inputs, weights_), biases_); // Z = X W + b
+            return ops::map(activation_.value, last_sums_);                        // A = f(Z)
         }
 
         Tensor<Dynamic, In> backward(const Tensor<Dynamic, Out>& gradient) {
-            const auto slopes = linalg::map(activation_.gradient, last_sums_);
-            const auto delta = linalg::hadamard(gradient, slopes); // D = G * f'(Z)
-            weight_gradients_ =
-                linalg::matmul(linalg::transpose(last_inputs_), delta); // dW = X^T D
-            bias_gradients_ = linalg::sum_rows(delta);                  // db = sum of D's rows
-            return linalg::matmul(delta, linalg::transpose(weights_));  // dX = D W^T
+            const auto slopes = ops::map(activation_.gradient, last_sums_);
+            const auto delta = ops::hadamard(gradient, slopes);                   // D = G * f'(Z)
+            weight_gradients_ = ops::matmul(ops::transpose(last_inputs_), delta); // dW = X^T D
+            bias_gradients_ = ops::sum_rows(delta);              // db = sum of D's rows
+            return ops::matmul(delta, ops::transpose(weights_)); // dX = D W^T
         }
 
         std::vector<optimizers::Parameter> parameters() {

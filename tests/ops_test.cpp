@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
-#include <inferno/linalg.hpp>
+#include <inferno/ops.hpp>
 
 #include <vector>
 
 using namespace inferno;
-using namespace inferno::linalg;
+using namespace inferno::ops;
 
 namespace {
 
@@ -26,59 +26,57 @@ namespace {
 
 } // namespace
 
-TEST(Linalg, Dot) {
+TEST(Ops, Dot) {
     // 1*4 + 2*5 + 3*6
     EXPECT_FLOAT_EQ(dot(Tensor<3>{1, 2, 3}.values(), Tensor<3>{4, 5, 6}.values()), 32);
 }
 
-TEST(Linalg, DotOfLongVectors) {
+TEST(Ops, DotOfLongVectors) {
     // Long enough to use the SIMD loop, plus 3 leftover entries.
     EXPECT_FLOAT_EQ(dot(std::vector<float>(1003, 1.0f), std::vector<float>(1003, 2.0f)), 2006);
 }
 
-TEST(Linalg, Add) {
+TEST(Ops, Add) {
     expect_equal(add(Tensor<3>{1, 2, 3}, Tensor<3>{10, 20, 30}), Tensor<3>{11, 22, 33});
 }
 
-TEST(Linalg, Hadamard) {
+TEST(Ops, Hadamard) {
     expect_equal(hadamard(Tensor<3>{1, 2, 3}, Tensor<3>{4, -5, 0}), Tensor<3>{4, -10, 0});
 }
 
-TEST(Linalg, Scale) { expect_equal(scale(Tensor<2, 2>{1, 2, 3, 4}, 2), Tensor<2, 2>{2, 4, 6, 8}); }
+TEST(Ops, Scale) { expect_equal(scale(Tensor<2, 2>{1, 2, 3, 4}, 2), Tensor<2, 2>{2, 4, 6, 8}); }
 
-TEST(Linalg, Map) {
+TEST(Ops, Map) {
     expect_equal(map([](float x) { return x * x; }, Tensor<3>{1, -2, 3}), Tensor<3>{1, 4, 9});
 }
 
-TEST(Linalg, AddToRows) {
+TEST(Ops, AddToRows) {
     expect_equal(
         add_to_rows(Tensor<2, 3>{1, 2, 3, 4, 5, 6}, Tensor<3>{10, 20, 30}),
         Tensor<2, 3>{11, 22, 33, 14, 25, 36}
     );
 }
 
-TEST(Linalg, SumRows) {
-    expect_equal(sum_rows(Tensor<2, 3>{1, 2, 3, 4, 5, 6}), Tensor<3>{5, 7, 9});
-}
+TEST(Ops, SumRows) { expect_equal(sum_rows(Tensor<2, 3>{1, 2, 3, 4, 5, 6}), Tensor<3>{5, 7, 9}); }
 
-TEST(Linalg, Transpose) {
+TEST(Ops, Transpose) {
     expect_equal(transpose(Tensor<2, 3>{1, 2, 3, 4, 5, 6}), Tensor<3, 2>{1, 4, 2, 5, 3, 6});
 }
 
-TEST(Linalg, Matmul) {
+TEST(Ops, Matmul) {
     expect_equal(
         matmul(Tensor<2, 3>{1, 2, 3, 4, 5, 6}, Tensor<3, 2>{1, 0, 0, 1, 1, 1}),
         Tensor<2, 2>{4, 5, 10, 11}
     );
 }
 
-TEST(Linalg, SoftmaxOfEachRow) {
+TEST(Ops, SoftmaxOfEachRow) {
     expect_equal(
         softmax(Tensor<2, 3>{1, 2, 3, 0, 0, 0}),
         Tensor<2, 3>{0.0900f, 0.2447f, 0.6652f, 0.3333f, 0.3333f, 0.3333f}
     );
 }
 
-TEST(Linalg, SoftmaxOfLargeScores) {
+TEST(Ops, SoftmaxOfLargeScores) {
     expect_equal(softmax(Tensor<1, 2>{1000, 1000}), Tensor<1, 2>{0.5f, 0.5f});
 }

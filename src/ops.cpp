@@ -1,8 +1,8 @@
-#include <inferno/linalg.hpp>
+#include <inferno/ops.hpp>
 
 #include <cassert>
 
-namespace inferno::linalg {
+namespace inferno::ops {
 
     float dot(std::span<const float> a, std::span<const float> b) {
         assert(a.size() == b.size());
@@ -12,4 +12,4 @@ namespace inferno::linalg {
         return sum;
     }
 
-} // namespace inferno::linalg
+} // namespace inferno::ops

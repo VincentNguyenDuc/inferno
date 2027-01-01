@@ -9,7 +9,7 @@
 #include <functional>
 #include <span>
 
-namespace inferno::linalg {
+namespace inferno::ops {
 
     float dot(std::span<const float> a, std::span<const float> b);
 
@@ -114,4 +114,4 @@ namespace inferno::linalg {
         return result;
     }
 
-} // namespace inferno::linalg
+} // namespace inferno::ops

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <inferno/linalg.hpp>
+#include <inferno/ops.hpp>
 #include <inferno/optimizers.hpp>
 #include <inferno/random.hpp>
 #include <inferno/tensor.hpp>
@@ -27,40 +27,40 @@ namespace inferno {
 
         Tensor<Dynamic, K> forward(const Tensor<Dynamic, D>& x) {
             x_ = x;
-            q_ = linalg::matmul(x, query_weights_); // Q = X Wq
-            k_ = linalg::matmul(x, key_weights_);   // K = X Wk
-            v_ = linalg::matmul(x, value_weights_); // V = X Wv
+            q_ = ops::matmul(x, query_weights_); // Q = X Wq
+            k_ = ops::matmul(x, key_weights_);   // K = X Wk
+            v_ = ops::matmul(x, value_weights_); // V = X Wv
 
             // S = Q K^T / sqrt(K)
-            auto scores = linalg::scale(linalg::matmul(q_, linalg::transpose(k_)), scale_);
+            auto scores = ops::scale(ops::matmul(q_, ops::transpose(k_)), scale_);
             hide_later_tokens(scores);
 
-            a_ = linalg::softmax(scores);  // A = softmax(S)
-            return linalg::matmul(a_, v_); // Y = A V
+            a_ = ops::softmax(scores);  // A = softmax(S)
+            return ops::matmul(a_, v_); // Y = A V
         }
 
         // The steps of forward, in reverse. dX means "gradient of the loss for X".
         Tensor<Dynamic, D> backward(const Tensor<Dynamic, K>& gradient) {
             // Y = A V
-            const auto dv = linalg::matmul(linalg::transpose(a_), gradient);
-            const auto da = linalg::matmul(gradient, linalg::transpose(v_));
+            const auto dv = ops::matmul(ops::transpose(a_), gradient);
+            const auto da = ops::matmul(gradient, ops::transpose(v_));
 
             // A = softmax(S), then S = Q K^T / sqrt(K)
-            const auto ds = linalg::scale(softmax_backward(da), scale_);
-            const auto dq = linalg::matmul(ds, k_);
-            const auto dk = linalg::matmul(linalg::transpose(ds), q_);
+            const auto ds = ops::scale(softmax_backward(da), scale_);
+            const auto dq = ops::matmul(ds, k_);
+            const auto dk = ops::matmul(ops::transpose(ds), q_);
 
             // Q = X Wq, K = X Wk, V = X Wv
-            const auto xt = linalg::transpose(x_);
-            query_gradients_ = linalg::matmul(xt, dq);
-            key_gradients_ = linalg::matmul(xt, dk);
-            value_gradients_ = linalg::matmul(xt, dv);
+            const auto xt = ops::transpose(x_);
+            query_gradients_ = ops::matmul(xt, dq);
+            key_gradients_ = ops::matmul(xt, dk);
+            value_gradients_ = ops::matmul(xt, dv);
 
             // X is used three times, so its three gradients add up.
-            const auto from_q = linalg::matmul(dq, linalg::transpose(query_weights_));
-            const auto from_k = linalg::matmul(dk, linalg::transpose(key_weights_));
-            const auto from_v = linalg::matmul(dv, linalg::transpose(value_weights_));
-            return linalg::add(linalg::add(from_q, from_k), from_v);
+            const auto from_q = ops::matmul(dq, ops::transpose(query_weights_));
+            const auto from_k = ops::matmul(dk, ops::transpose(key_weights_));
+            const auto from_v = ops::matmul(dv, ops::transpose(value_weights_));
+            return ops::add(ops::add(from_q, from_k), from_v);
         }
 
         std::vector<optimizers::Parameter> parameters() {
